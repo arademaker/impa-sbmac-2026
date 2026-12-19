@@ -16,9 +16,9 @@ namespace Aula1
 --    mesmo teorema: ele sugere `exact Even.add ha hb` (a Mathlib).
 --    NÃO usar `exact?` num `example` abaixo deste teorema: ali ele acharia
 --    o próprio `even_sum`.
+
 theorem even_sum (a b : ℕ) (ha : Even a) (hb : Even b) :
-    Even (a + b) := by
-  sorry
+    Even (a + b) := sorry
 
 -- 4. O enunciado do lema achado: `#check Even.add` (ou hover).
 --    NÃO clicar em "ir para a definição": cai em `IsSquare.mul` (versão
