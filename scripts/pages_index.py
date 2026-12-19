@@ -41,7 +41,7 @@ abaixo são publicados à medida que as aulas ficam prontas.</p>
 <a href="https://lean-lang.org/install/">lean-lang.org/install</a>.</p>
 <footer>
 Fontes dos slides, demos e instruções no repositório
-<a href="https://github.com/arademaker/impa-2026">arademaker/impa-2026</a>.
+<a href="https://github.com/arademaker/impa-sbmac-2026">arademaker/impa-sbmac-2026</a>.
 Nos decks, use as setas para navegar (↓ desce aos sub-slides) e
 <kbd>F</kbd> para tela cheia.
 </footer>
