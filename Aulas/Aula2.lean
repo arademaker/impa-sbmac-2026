@@ -208,7 +208,7 @@ Agora no *VS Code* — `Demos/Aula2/Funcoes.lean`:
 5. Executar não é reduzir.
 
 :::notes
-23:00. Abrir `Funcoes.lean`. Sub-slides abaixo (↓): resumo do arquivo.
+25:00. Abrir `Funcoes.lean`. Sub-slides abaixo (↓): resumo do arquivo.
 :::
 
 ## Construir uma função: `fun x ↦ …`
@@ -326,7 +326,7 @@ def g (x : Rat) : Rat := x * x - 2      -- g 1 < 0 < g 2: a raiz é √2
   como `m + 2` e `3`.
 
 :::notes
-39:00. Não fazer `#reduce quad`.
+46:00. Às 49:00, transição e pausa. Não fazer `#reduce quad`.
 :::
 
 # Sejam `α`, `β`, `γ` tipos
@@ -343,7 +343,7 @@ Agora no *VS Code* — `Demos/Aula2/Variaveis.lean`:
 4. Argumentos implícitos.
 
 :::notes
-42:00. Abrir `Variaveis.lean`. Sub-slides abaixo (↓): resumo do arquivo.
+0:00 depois da pausa. Abrir `Variaveis.lean`. Sub-slides abaixo (↓): resumo do arquivo.
 :::
 
 ## Tipos como argumentos
@@ -428,7 +428,7 @@ O tipo do resultado de `zeros` depende do argumento; `α → β` é o caso em qu
 não depende.
 
 :::notes
-55:00. `Fin n` e `ultimo` ficam só no arquivo.
+14:00. `Fin n` e `ultimo` ficam só no arquivo.
 :::
 
 ## Argumentos implícitos
@@ -467,7 +467,7 @@ Tipos também são *argumentos*: `(α : Type) → α → α`. E o tipo do result
 pode *depender* do argumento: `(n : Nat) → Vector Nat n`.
 
 :::notes
-63:00. Síntese.
+22:00. Síntese.
 :::
 
 # Quatro formas de dependência
@@ -493,7 +493,7 @@ pode *depender* do argumento: `(n : Nat) → Vector Nat n`.
 O último caso é o que dá nome à teoria: *tipos dependentes*.
 
 :::notes
-64:00.
+23:00.
 :::
 
 # O que levamos da aula
@@ -507,7 +507,7 @@ O último caso é o que dá nome à teoria: *tipos dependentes*.
    implícitos, e podem depender de termos.
 
 :::notes
-65:00.
+24:00.
 :::
 
 # Até a próxima aula
@@ -529,6 +529,6 @@ theorem guardaProva (P Q : Prop) : P → Q → P :=
 *Alexandre Rademaker* — FGV/EMAp
 
 :::notes
-66:00. Mostrar lado a lado, sem explicar. Lembrar o playground e o
+25:00. Mostrar lado a lado, sem explicar. Lembrar o playground e o
 repositório.
 :::
