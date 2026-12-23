@@ -13,7 +13,7 @@ namespace Aula1
 `n` últimos bits de `x` são 1, um bit por vez: soma o último bit
 (`x &&& 1` é 1 ou 0) e segue para o resto (`x >>> 1` descarta o último).
 Com `n = 32`, conta todos os bits 1 da palavra. É uma definição por
-recursão, como a soma dos naturais na aula 2. -/
+recursão, como a soma dos naturais, numa próxima aula. -/
 def popcountSpec : Nat → BitVec 32 → BitVec 32
   | 0, _ => 0
   | n + 1, x => (x &&& 1) + popcountSpec n (x >>> 1)

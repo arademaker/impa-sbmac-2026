@@ -31,15 +31,15 @@ DEMOS := $(filter-out %Live.lean,$(wildcard Demos/*/*.lean))
 demos:
 	@for f in $(DEMOS); do echo "lake env lean $$f"; lake env lean $$f || exit 1; done
 
-# doc/ROTEIRO-aulaN.pdf, para imprimir. Ex.: make roteiro N=1
+# doc/aula-XX.pdf, para imprimir. Ex.: make roteiro N=01
 CHROME := /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
-N := 1
+N := 01
 roteiro:
-	pandoc doc/ROTEIRO-aula$(N).md --standalone --embed-resources \
+	pandoc doc/aula-$(N).md --standalone --embed-resources \
 	  --css scripts/roteiro-print.css \
 	  --metadata pagetitle="Roteiro aula $(N)" -o _roteiro.html
 	"$(CHROME)" --headless --disable-gpu --no-pdf-header-footer \
-	  --print-to-pdf=doc/ROTEIRO-aula$(N).pdf _roteiro.html
+	  --print-to-pdf=doc/aula-$(N).pdf _roteiro.html
 	rm -f _roteiro.html
 
 clean:

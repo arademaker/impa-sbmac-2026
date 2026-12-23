@@ -104,4 +104,4 @@ public def main : IO UInt32 := do
   let rc ← renderDeck "aula1" "Aula 1: Por que o Lean está nas notícias?"
     (%doc Aulas.Aula1)
   if rc != 0 then return rc
-  renderDeck "aula2" "Aula 2: Lean como linguagem" (%doc Aulas.Aula2)
+  renderDeck "aula2" "Aula 2: Tipos e termos" (%doc Aulas.Aula2)

@@ -36,10 +36,7 @@ Alexandre Rademaker — FGV/EMAp
 [Comissão Especial para Matemática e IA](https://www.sbmac.org.br/comissao-especial-para-matematica-e-inteligencia-artificial/) | 2026-2027
 
 :::notes
-0:00. Este primeiro slide é trocado pelo slide de título em `Main.lean`;
-o texto aqui é o reserva. Uma frase sobre o curso: para quem quer entender o
-que é o Lean e por que ele aparece nas notícias sobre IA e matemática, sem
-exigir programação nem assistentes de prova.
+0:00. O curso em uma frase. (Slide de título vem de `Main.lean`.)
 :::
 
 # Sobre mim
@@ -51,9 +48,8 @@ exigir programação nem assistentes de prova.
 - Na comunidade *Lean* desde 2015; diretor da [CSLib Initiative](https://www.cslib.io/initiative/).
 
 :::notes
-1:00. Uma frase por item, sem biografia longa. O primeiro item posiciona o
-olhar (a visão de um lógico) e enquadra os exemplos simples como escolha de
-acessibilidade, não como limitação.
+1:00. Uma frase por item. Exemplos simples de propósito: escolha de
+acessibilidade.
 :::
 
 # Durante séculos…
@@ -73,21 +69,8 @@ prova, *em colaboração com humanos*.
 *O que tornou isso possível?*
 
 :::notes
-3:00. Ler com calma; é a pergunta que o curso inteiro responde aos poucos.
-Deixar claro que NEM verificar NEM produzir provas por computador é
-novidade do Lean ou da IA.
-Verificar: quase 60 anos de assistentes de prova, com resultados de peso
-bem antes do Lean — Quatro Cores (Gonthier, Coq, 2005), Feit–Thompson
-(Gonthier et al., Coq, 2012), conjectura de Kepler (Hales et al., projeto
-Flyspeck, HOL Light e Isabelle, 2014).
-Produzir: provadores automáticos (ATPs; ver a competição CASC e a
-biblioteca TPTP, tptp.org) e resolvedores SMT (Z3, cvc5) provam teoremas
-sozinhos há décadas — p. ex. a conjectura de Robbins (McCune, EQP, 1996) e
-o problema das triplas pitagóricas booleanas (Heule et al., SAT, 2016, um
-certificado de ~200 TB). Mas essas provas são quase ilegíveis: resolução,
-cláusulas, certificados enormes.
-O novo é o TIPO de prova: estruturada, com lemas e passos que uma pessoa
-lê, num assistente de prova — e escrita junto com humanos.
+3:00. Ler com calma. Verificar e produzir provas por computador NÃO é novo.
+O novo: prova estruturada, legível, escrita com humanos.
 :::
 
 # Lean nas notícias
@@ -140,30 +123,8 @@ Toda semana há mais: [leanweekly.news](https://leanweekly.news) · [@leanprover
 :::
 
 :::notes
-5:00. Contar como uma história, de cima para baixo. 2024–25: a IA chega ao
-nível de olimpíada. As soluções em linguagem natural (Gemini Deep Think,
-OpenAI, ouro na IMO 2025) foram avaliadas por juízes; as escritas em Lean
-foram conferidas pela máquina (IMO 2024: AlphaProof prata; IMO 2025:
-Aristotle ouro, Seed Prover prata; Putnam 2025: AxiomProver 8 de 12). O
-IMO Grand Challenge (2019) propôs exatamente isso — ouro na IMO com provas
-conferidas em Lean — e na época parecia ficção científica; levou 5 anos. Daí
-"por que o Lean está nas notícias". 2026: da olimpíada à pesquisa. O recado:
-quem quer que acreditem num resultado publica a prova em Lean, que qualquer
-um confere na própria máquina.
-
-Fermat: o Claude produziu a formalização em 11 dias; Kevin Buzzard revisou.
-Grupos simples finitos: a equipe da Axiom levou 24 dias. OpenAI, dez
-problemas (1/8): manuscritos escritos por pessoas usando o modelo, cada
-resultado com um certificado em Lean — o repositório é público
-(openai/ten-proofs): 549.980 linhas em 23 arquivos .lean, contadas em
-16/12; o deck do Leo não traz esse número, por isso a conta é nossa. Navier–Stokes: a versão FORÇADA (não o
-Problema do Milênio como enunciado pelo Clay); a Quanta registrou uma
-disputa de prioridade. Tabela e números: deck do Leo de Moura (NeurIPS,
-12/12/2026).
-
-Se perguntarem: Beal (OpenAI, 14/12) — o Lean compila, mas nenhum
-matemático revisou ainda. Na semana de 12–16/12, o leanweekly listou mais
-de vinte resultados novos.
+5:00. De cima para baixo: competições (2024–25), pesquisa (2026).
+Recado: quem quer que acreditem publica a prova em Lean.
 :::
 
 # A Hipótese de Riemann em Lean
@@ -194,34 +155,9 @@ end Mostra
   Entender a prova, e levar sua matemática para as *bibliotecas* (adiante).
 
 :::notes
-7:00. Este resultado merece um slide. Passar o mouse sobre `riemannZeta`
-no código mostra o tipo (não há prova aqui; o painel fica para a versão 2).
-Ler o enunciado: todo zero de ζ que não é trivial
-(não é −2, −4, …) e não é s = 1 tem parte real 1/2. O docstring da Mathlib
-já dizia: o repositório da prova constrói "um termo do tipo
-RiemannHypothesis" — provar é construir um termo (aula 3).
-
-Riemann (declaração conjunta da Lean FRO e da Mathlib Initiative, 21/11):
-prova publicada por Alpöge em 20/11, dependendo só da Mathlib. Em um dia, a
-comunidade conferiu os quatro critérios: (1) o enunciado é o
-`RiemannHypothesis` da Mathlib, revisado por especialistas em Lean e em
-teoria dos números; (2) a biblioteca compila, reproduzido por dezenas de
-pessoas; (3) o teorema provado é EXATAMENTE o enunciado da Mathlib,
-confirmado por duas ferramentas independentes (comparator e con-leche);
-(4) a prova exportada passou por vários verificadores independentes,
-inclusive o kernel oficial e dois (con-leche, con-ron) com prova formal de
-que não aceitam prova falsa.
-
-A IA: o texto do próprio Alpöge (alpo.ge/remark.pdf, linkado no post da
-FRO) diz que ele descobriu a prova "working with Claude" e que os dois
-formalizaram o argumento. Ele publicou só o Lean, sem texto legível, e diz
-que ainda vai entender e escrever a prova direito. A prova também cobre a
-hipótese generalizada para funções L de Dirichlet. Kim Morrison (blog,
-21/11): a dúvida sobre a correção acabou; agora é ENTENDER (muitos usam IA
-para "autoinformalizar"), adotar o repositório na comunidade e levar a
-matemática para a Mathlib e o Tau Ceti (este, na aula 4). É o melhor exemplo
-do slide "Produzir não é verificar": a máquina garante a prova; entendê-la
-continua trabalho humano. Volta na aula 6.
+7:00. Ler o enunciado. A prova é um termo desse tipo.
+Uma frase: Mathlib = biblioteca de matemática; Tau Ceti = escrita por
+agentes. A máquina garante a prova; entender continua trabalho humano.
 :::
 
 # Artigos com Lean no arXiv
@@ -236,9 +172,7 @@ por mês de submissão ao arXiv · consultado em 16/12/2026
 :::
 
 :::notes
-9:00. Não é só manchete: é volume. Dez vezes mais artigos com Lean em um
-ano. Fonte: paperswithlean.com/stat (consultado em 16/12; dezembro
-parcial). O gráfico é gerado por `scripts/charts.py`.
+9:00. Não é só manchete: é volume. Dez vezes mais artigos em um ano.
 :::
 
 # Lean no GitHub
@@ -256,10 +190,7 @@ pull requests) · via [Leo de Moura](https://leodemoura.github.io/static/vericod
 :::
 
 :::notes
-10:00. 6.637 pessoas no 2º trimestre de 2026, contra 967 um ano antes.
-Fontes: GitHub Innovation Graph (último trimestre publicado: 2026 T2) e
-GitHub Language Trends (ranking de pull requests, citado no deck do Leo de
-Moura; a fatia do Lean em novembro foi 4,58%). Gráfico: `scripts/charts.py`.
+10:00. 6.637 pessoas no 2º trimestre de 2026; 967 um ano antes.
 :::
 
 # O que é o Lean?
@@ -277,8 +208,7 @@ verification, and AI._
 - Gratuito e de código aberto; *325.000+* instalações da extensão de VS Code.
 
 :::notes
-11:00. Definição mínima para poder usar a palavra "Lean" com segurança no
-resto da aula. O "como" fica para o bloco seguinte, com o exemplo.
+11:00. Definição mínima. O "como" vem com o exemplo.
 :::
 
 # Uma prova, três vezes
@@ -290,8 +220,7 @@ backgroundGradient := "linear-gradient(135deg, #0891b2 5%, #0073A3 55%, #005a80 
 Teorema. *A soma de dois números naturais pares é par.*
 
 :::notes
-12:00. O coração da aula. O teorema é deliberadamente trivial: a matemática
-não importa, o caminho importa.
+12:00. Teorema trivial de propósito: o caminho importa.
 :::
 
 # Versão 1: no papel
@@ -306,9 +235,7 @@ Demonstração. Sejam `a` e `b` pares. Existem naturais `k` e `l` tais que
 Logo, `a + b` é par. ∎
 
 :::notes
-12:30. Todos na plateia já escreveram esta prova. Pode ir ao quadro em vez
-do slide, se o ritmo pedir. Daqui, transição para o VS Code:
-`Demos/Aula1/ParParLive.lean`.
+12:30. Pode ir ao quadro. Daqui, VS Code: `Demos/Aula1/ParPar.lean`.
 :::
 
 # Versões 2 e 3: ao vivo
@@ -317,7 +244,7 @@ do slide, se o ritmo pedir. Daqui, transição para o VS Code:
 vertical := some true
 %%%
 
-Agora no *VS Code* — `Demos/Aula1/ParParLive.lean`:
+Agora no *VS Code* — `Demos/Aula1/ParPar.lean`:
 
 1. O *enunciado* em Lean, lido em voz alta.
 2. O que é `Even` por dentro (`#print Even`).
@@ -325,16 +252,9 @@ Agora no *VS Code* — `Demos/Aula1/ParParLive.lean`:
 4. A prova em *uma linha*, usando a biblioteca.
 
 :::notes
-13:00. Slide-âncora da transição (ajuda a edição a cortar). Vocabulário,
-uma frase cada, quando aparecer (roteiro): Infoview, `theorem`, `sorry`,
-`by`, `#print`/`#check` ("perguntas ao Lean"), `exact?`. Mostrar a
-Infoview mudando a cada tática. Depois, apagar as táticas e escrever só
-`exact?` DENTRO do próprio `even_sum`: ele sugere `Even.add ha hb`. Num
-`example` abaixo de `even_sum` ele acharia o próprio `even_sum`. Voltar aos
-slides no fim. O plano B, se o VS Code falhar, está logo ABAIXO deste
-slide (tecla ↓): os dois sub-slides têm as versões 2 e 3, e o primeiro tem
-o painel com o estado da prova. Atenção na gravação: a seta → PULA os
-sub-slides e vai para "As bibliotecas"; para descer é ↓ (ou espaço).
+13:00. Vocabulário, uma frase cada. Infoview a cada tática.
+Depois: apagar as táticas, `exact?` DENTRO de `even_sum`.
+Plano B: sub-slides abaixo (↓). A seta → PULA os sub-slides.
 :::
 
 ## Versão 2: passo a passo
@@ -342,8 +262,8 @@ sub-slides e vai para "As bibliotecas"; para descer é ↓ (ou espaço).
 ```lean +panel -stretch
 theorem even_sum (a b : ℕ) (ha : Even a) (hb : Even b) :
     Even (a + b) := by
-  obtain ⟨k, hk⟩ := ha   -- a = k + k
-  obtain ⟨l, hl⟩ := hb   -- b = l + l
+  have ⟨k, hk⟩ := ha     -- a = k + k
+  have ⟨l, hl⟩ := hb     -- b = l + l
   use k + l              -- o testemunho
   rw [hk, hl]            -- reescrever
   ring                   -- as contas
@@ -353,10 +273,8 @@ Cada linha é um passo da prova do papel. *Clique numa tática*: o painel
 mostra o estado da prova (o que falta provar), como a Infoview.
 
 :::notes
-22:00 (depois do VS Code; este slide e o próximo registram no deck o que foi
-escrito ao vivo, para quem assiste ter onde voltar). `Even n` na Mathlib é
-"existe r com n = r + r", não "n = 2r": primeiro aviso de que conferir o
-enunciado formal é trabalho humano.
+22:00. Registro do que foi escrito ao vivo. `Even n` é `r + r`, não `2r`:
+conferir o enunciado é trabalho humano.
 :::
 
 ## Versão 3: com a biblioteca
@@ -374,9 +292,7 @@ O enunciado é o que importa: quem lê a linha do `theorem` sabe exatamente o
 que foi provado, sem precisar ler a prova.
 
 :::notes
-24:00. A Mathlib ganha o slide "As bibliotecas"; exemplos de uso de verdade
-na aula 4. A frase final é a tese do slide "Em quem confiar", que vem
-adiante.
+24:00. De onde veio `ha.add`? Da Mathlib.
 :::
 
 ## Perguntas que esta prova deixa
@@ -392,10 +308,8 @@ adiante.
 *Essas perguntas são o programa do curso.*
 
 :::notes
-25:00 (sub-slide 11.4, descer com ↓). Cada pergunta aponta para uma aula:
-1–2 para a aula 2, 3–4 para a aula 3, 5 para a 4, 6 para a 5, 7 para a 6.
-Não dizer isso em voz alta item a item; basta a frase final. A pergunta 5
-é o gancho: a seta → leva direto a "As bibliotecas".
+25:00. Sub-slide: descer com ↓. Estas perguntas são o programa do curso.
+Não ler item a item.
 :::
 
 # As bibliotecas
@@ -420,7 +334,7 @@ O `ha.add` veio da *Mathlib*. Hoje, as grandes bibliotecas são quatro:
 Nas duas de baixo, *humanos* definem o escopo e os critérios; *agentes*
 escrevem e revisam; o *kernel* confere cada prova.
 
-Como usá-las é o assunto da *aula 4*.
+Como usá-las é assunto das próximas aulas.
 
 :::attr («class» := "credits")
 Fontes: Mathlib, [estatísticas oficiais](https://mathlib.org/mathlib_stats.html), em 16/12 ·
@@ -429,26 +343,8 @@ CSLib e CSLib Frontier: contagem nossa nos repositórios ([cslib](https://github
 :::
 
 :::notes
-26:00. Mathlib: 2.551.613 linhas em 15/12 (`mathlib.org/mathlib_stats`);
-2.127.792 em 01/01/2026, logo +20% no ano. Atenção: o "+79%" do deck do
-Leo (NeurIPS) é fev/2024→dez/2026 (1,39M→2,49M), não 2026.
-Responde "de onde veio o ha.add" e dá vocabulário para nomes que já
-apareceram (a prova de Riemann depende só da Mathlib; Kim Morrison falou em
-levá-la para a Mathlib e o Tau Ceti). Uma frase por célula; a CSLib é a do
-slide 2 ("diretor da CSLib Initiative"). Tau Ceti: matemáticos definem os
-objetivos (roadmaps) e os critérios públicos de revisão; agentes escrevem e
-revisam; o CI exige zero `sorry` e nenhum axioma novo; repo criado em
-02/06/2026; o site mostrava, em 15/12, 17.179.787 linhas e 810 mil
-teoremas, sem contar a Mathlib. CSLib: 63.450 linhas em 399 arquivos
-(repositório leanprover/cslib em 16/12); começou em jun/2025 e entrou em
-2026 com 14,3 mil linhas — mais de 4× no ano. CSLib Frontier: o mesmo
-sobre a CSLib; nasceu da complexitylib (Sam Schlesinger, mar/2026),
-reconstruída sobre a CSLib em out/2026 e renomeada em novembro — a célula
-linka o anúncio (Renaissance Philanthropy, 21/11, entrevista comigo).
-Contamos 7.679.945 linhas em 18.036 arquivos na biblioteca (diretório
-CslibFrontier/ do repositório, em 16/12; com testes e registros, ~8,7
-milhões); o site mostra 5,39M e 338 mil teoremas, de uma build anterior.
-Aula 4 mostra como USAR; aqui é só o mapa.
+26:00. Uma frase por célula. Nas de IA: humanos definem escopo e critérios;
+o kernel confere cada prova.
 :::
 
 # De onde veio o Lean?
@@ -458,8 +354,7 @@ backgroundGradient := "linear-gradient(135deg, #0891b2 5%, #0073A3 55%, #005a80 
 %%%
 
 :::notes
-27:00. Narrativa, não lista. Dá para contar no quadro, com o slide seguinte
-como apoio.
+27:00. Narrativa, não lista. Pode ser no quadro.
 :::
 
 # Quase 150 anos de fundamentos
@@ -514,12 +409,8 @@ CC BY-SA 3.0) e de Moura (D. Monniaux, CC BY-SA 4.0).
 :::
 
 :::notes
-28:00. Seleção pedagógica, não genealogia: ficam de fora, entre outros, o
-Nqthm/ACL2 (Boyer e Moore), o HOL (Gordon), o Isabelle (Paulson) e o PVS —
-dizer isso em voz alta. O Lean é herdeiro dessa tradição, não o seu início.
-Quatro Cores: Gonthier, Coq, 2005. Feit–Thompson: Gonthier et al., Coq,
-2012. Kepler: Hales et al., projeto Flyspeck, HOL Light e Isabelle, 2014.
-A linha de Martin-Löf é a semente da aula 3.
+28:00. Seleção pedagógica: ficam de fora ACL2, HOL, Isabelle, PVS. Dizer.
+O Lean é herdeiro, não o início.
 :::
 
 # A IA não inventou nada disso
@@ -534,7 +425,7 @@ Quando os modelos de linguagem chegaram, o Lean *já estava pronto*:
 anos de investigação sobre os fundamentos da matemática.*
 
 :::notes
-33:00. A mensagem do bloco, dita explicitamente e com pausa.
+33:00. A mensagem do bloco. Dizer com pausa.
 :::
 
 # O Lean em datas
@@ -550,18 +441,8 @@ Links: [Liquid Tensor Experiment](https://www.quantamagazine.org/lean-computer-p
 :::
 
 :::notes
-34:00. Ponte do século de fundamentos para o presente, agora com a curva da
-Mathlib por cima da linha do tempo (formato do "Lean: The First 10 Years"
-do deck FLoC 2026 do Leo). Ler os marcos; a curva azul conta a segunda
-história: a Mathlib não para de crescer — 2,55 milhões de linhas em 15/12
-(Mathlib 3 até 2023, Mathlib 4 depois; `mathlib.org/mathlib_stats`). A
-curva âmbar é a CSLib, AMPLIADA 10× (senão seria invisível): 63 mil linhas
-desde jun/2025 — dizer em voz alta que a escala é outra. O Liquid Tensor
-Experiment é o momento em que parte da matemática profissional passou a levar
-o Lean a sério: Scholze desafiou a comunidade a formalizar um resultado seu
-de 2019, e a prova foi conferida. O livro de Hartnett: "Lean is one of the
-most important things happening to math right now" (Grant Sanderson na
-contracapa).
+34:00. Ler os marcos. Curva azul: Mathlib, 2,55 milhões de linhas.
+Curva âmbar: CSLib, AMPLIADA 10×. Dizer.
 :::
 
 # Em quem confiar?
@@ -592,12 +473,8 @@ Quem *confere* é o kernel: pequeno, estável, reimplementado de forma
 independente. *Ele não confia no processo; confere o objeto.*
 
 :::notes
-37:00. O slide-chave do curso; voltaremos a ele nas aulas 5 e 6. As táticas
-não fazem parte do núcleo confiável: uma tática com bug não produz prova
-errada — ela falha, porque o kernel rejeita o termo. O mesmo vale para
-provadores automáticos chamados de dentro do assistente (o Sledgehammer do
-Isabelle é o exemplo clássico): a prova que eles acham é reconstruída e
-conferida pelo kernel, não aceita na confiança.
+37:00. Slide-chave. Tática com bug não produz prova errada: o kernel
+rejeita o termo.
 :::
 
 # E quem confere o verificador?
@@ -616,16 +493,8 @@ Dá para ir além da confiança:
   verificadores com prova formal de que *não aceitam prova falsa*.
 
 :::notes
-39:00. A pergunta do cético: "e se o bug estiver no kernel?". Em camadas: o
-kernel é pequeno e estável; as provas exportadas podem ser conferidas por
-verificadores independentes; e agora há verificadores verificados.
-con-leche é de Joachim Breitner (Lean FRO) — a implementação e as provas
-foram escritas pelo Claude. con-ron é a versão em Rust, relacionada ao
-con-leche por uma prova de simulação (via Aeneas); há ainda con-agua e uma
-ponte para HOL. Fontes: deck do Leo de Moura (slides 23–25) e o post da FRO
-sobre Riemann. Sem teoria de modelos: a frase que fica é "a confiança não
-está num programa; está num objeto que programas independentes conferem".
-Volta na aula 6.
+39:00. "E se o bug estiver no kernel?" Kernel pequeno; verificadores
+independentes; verificadores verificados.
 :::
 
 # Um teorema que dá liberdade
@@ -664,17 +533,8 @@ end Zip
 *A verificação não limita a otimização; ela dá liberdade.*
 
 :::notes
-40:30. O teorema é o real, do deck do Leo (os nomes de fora são stubs): ler
-só a conclusão em voz alta — descomprimir o comprimido devolve `.ok data`.
-A história (deck do Leo, slides 11–12): toda otimização tinha de
-preservar o teorema de ida e volta, então a IA pôde reescrever o código
-agressivamente, sem medo de quebrar — no benchmark (corpus Silesia), o
-lean-zip parte muito atrás em junho e em julho alcança a `miniz_oxide`
-(Rust). O mesmo padrão em miniatura, para mostrar em 2 minutos se sobrar
-tempo: `Demos/Aula1/PopCount.lean` — a especificação óbvia (contar os bits
-um a um) × a implementação obscura (Hacker's Delight), e `bv_decide`
-confere TODAS as 2³² entradas; nenhum teste faria isso. Se atrasar: pular
-este slide.
+40:30. Ler só a conclusão: descomprimir o comprimido devolve os dados.
+Extra: `Demos/Aula1/PopCount.lean`. Se atrasar: pular.
 :::
 
 # Por que isso importa agora
@@ -690,10 +550,7 @@ Uma prova gerada por IA pode ter *milhões de linhas*. Quem confere?
 - O kernel confere, e *não se cansa*.
 
 :::notes
-42:00. Fermat: 13 milhões de linhas; Riemann: 17 milhões, certificada pela
-comunidade em um dia (slide 5), com vários kernels independentes. O gargalo deixa de ser escrever a prova
-e passa a ser enunciar o problema certo — deixar essa frase para a aula 6,
-onde ela é o tema.
+42:00. O gargalo passa a ser enunciar o problema certo.
 :::
 
 # O curso
@@ -703,10 +560,8 @@ backgroundGradient := "linear-gradient(135deg, #0891b2 5%, #0073A3 55%, #005a80 
 %%%
 
 :::notes
-44:00. Sem slide de plano aula a aula (o roteiro das próximas ainda está em
-revisão): dizer só, de viva voz, que são seis aulas, que as perguntas do
-sub-slide 11.4 são o programa, e que os detalhes saem no repositório do
-curso a cada semana.
+44:00. As perguntas do sub-slide são o programa. Não dizer quantas aulas
+são. Detalhes no repositório.
 :::
 
 # Experimente hoje, sem instalar nada
@@ -720,9 +575,7 @@ curso a cada semana.
 - *Documentação*: [lean-lang.org/learn](https://lean-lang.org/learn/).
 
 :::notes
-47:00. Cumprir a promessa do início: dá para experimentar hoje, no navegador,
-sem instalar nada. O repositório do curso terá os arquivos das demos e o
-passo a passo de instalação.
+47:00. Dá para experimentar hoje, sem instalar nada.
 :::
 
 # Até a próxima aula
@@ -731,8 +584,7 @@ passo a passo de instalação.
 backgroundGradient := "linear-gradient(135deg, #0891b2 5%, #0073A3 55%, #005a80 100%)"
 %%%
 
-Na aula 2, abrimos o capô: *tipos, termos e funções* — e os números
-naturais definidos *do zero*.
+Na próxima aula, abrimos o capô: *tipos, termos e funções*.
 
 *Alexandre Rademaker* — FGV/EMAp
 

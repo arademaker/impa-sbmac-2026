@@ -1,11 +1,11 @@
-/- Aula 2, vibe coding 2: os números naturais como tipo indutivo.
+/- Aula 3: os números naturais como tipo indutivo.
 Gabarito; a versão para escrever ao vivo é `NaturaisLive.lean`.
 
 O roteiro: definir os naturais do zero, definir a soma por duas equações,
 ver o que a igualdade definicional dá de graça (`0 + n = n`) e o que ela
 não dá (`n + 0 = n`), e provar este último por indução. -/
 
-namespace Aula2
+namespace Aula3
 
 /-- Os axiomas de Peano viram uma definição: um natural é `zero` ou o
 sucessor de um natural. Nada mais. -/
@@ -57,4 +57,4 @@ theorem add_zero' (n : N) : add n zero = n :=
   | zero   => rfl
   | succ n => congrArg succ (add_zero' n)
 
-end Aula2
+end Aula3

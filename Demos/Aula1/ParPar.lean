@@ -1,5 +1,4 @@
 /- Aula 1, vibe coding: as três versões de uma mesma prova.
-Gabarito; a versão para escrever ao vivo é `ParParLive.lean`.
 
 Teorema: a soma de dois números naturais pares é par.
 
@@ -13,7 +12,7 @@ namespace Aula1
 /- Antes de tudo: o enunciado. `Even` vem da Mathlib. Repare que a definição
 formal de `Even n` é "existe r com n = r + r", não "n = 2 * r": os detalhes
 da formalização podem diferir do papel, e conferir que o enunciado formal
-diz o que queremos é trabalho humano (tema da aula 6). -/
+diz o que queremos é trabalho humano (voltaremos a isso). -/
 #check (Even : ℕ → Prop)
 #print Even
 
@@ -33,8 +32,8 @@ Cada linha corresponde a um passo da prova no papel. -/
 theorem even_sum (a b : ℕ) (ha : Even a) (hb : Even b) :
     Even (a + b) := by
   -- "existem k e l tais que a = k + k e b = l + l"
-  obtain ⟨k, hk⟩ := ha
-  obtain ⟨l, hl⟩ := hb
+  have ⟨k, hk⟩ := ha
+  have ⟨l, hl⟩ := hb
   -- "o testemunho da soma é k + l"
   use k + l
   -- "a + b = (k + k) + (l + l) = (k + l) + (k + l)"
@@ -46,7 +45,7 @@ theorem even_sum (a b : ℕ) (ha : Even a) (hb : Even b) :
 `@[to_additive]` a partir de `IsSquare.mul` ("quadrado vezes quadrado é
 quadrado", em qualquer semigrupo comutativo), e o clique cai nesse código.
 Se quiser comentar, uma frase: a biblioteca prova uma vez, em geral, e gera
-a versão com soma. O código fica para a aula 4. -/
+a versão com soma. O código fica para uma próxima aula. -/
 #check Even.add
 
 /-- Versão 3 — a mesma prova, usando o resultado que já está na biblioteca:

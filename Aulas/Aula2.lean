@@ -1,21 +1,13 @@
-/- Aula 2: Lean como linguagem.
+/- Aula 2: Tipos e termos.
 Deck Verso (verso-slides); renderizado por `Main.lean` em `_slides/aula2/`.
-Roteiro com relógio: `ROTEIRO-aula2.md`. Alvo: 50 minutos.
+Estimativa: 67 minutos (ver `doc/aula-02.md`).
 
-Só Lean puro: nenhum bloco deste deck depende da Mathlib, de propósito —
-a mensagem da aula é que os naturais e a indução se constroem do zero.
-
-Cada bloco de código reabre, na parte escondida, `namespace Aula2` e um
-`@[expose] public section`: sem a exposição, no sistema de módulos do Lean
-4.37, o `rfl` de `zero_add` não poderia desdobrar a definição de `add`.
-
-ARMADILHA do verso-slides: se um trecho `!hide` vier DEPOIS de um `#eval` ou
-`#check` no mesmo bloco, a saída desse comando some do slide (sem erro).
-Por isso o bloco "A soma, por duas equações" abre o escopo e NÃO o fecha
-(o escopo continua aberto entre blocos); quem fecha é o bloco seguinte,
-"Uma igualdade de graça…". E o `fib` fica fora de namespace. Depois de
-mexer num bloco com `#eval`, conferir no deck renderizado que a saída
-aparece. -/
+A aula acontece nos arquivos de `Demos/Aula2/` (`Tipos`, `Funcoes`,
+`Variaveis`), percorridos e editados no VS Code. Cada arquivo tem um slide
+de transição e, abaixo dele, sub-slides verticais que resumem o arquivo com
+os exemplos principais, para quem não abrir o VS Code. Não é espelho das
+demos: exemplos podem faltar aqui. Só Lean puro: nenhum bloco
+depende da Mathlib. -/
 module
 
 public import VersoSlides
@@ -27,7 +19,7 @@ set_option verso.code.warnLineLength 80
 set_option verso.slides.panel false
 set_option linter.unusedVariables false
 
-#doc (Slides) "Aula 2: Lean como linguagem" =>
+#doc (Slides) "Aula 2: Tipos e termos" =>
 
 # Introdução ao Lean: programas, teoremas e provas com IA
 
@@ -35,317 +27,487 @@ set_option linter.unusedVariables false
 backgroundGradient := "linear-gradient(135deg, #0891b2 5%, #0073A3 55%, #005a80 100%)"
 %%%
 
-Aula 2: Lean como linguagem
+Aula 2: Tipos e termos
 
 Alexandre Rademaker — FGV/EMAp
 
 [Comissão Especial para Matemática e IA](https://www.sbmac.org.br/comissao-especial-para-matematica-e-inteligencia-artificial/) | 2026-2027
 
 :::notes
-0:00. Este primeiro slide é trocado pelo slide de título em `Main.lean`.
+0:00. (Slide de título vem de `Main.lean`.)
 :::
 
 # Na aula passada — e hoje
 
-Na aula 1: *por que* o Lean importa. Uma prova, três vezes; o kernel que
-confere o que qualquer um — pessoa ou IA — produz.
+Na aula passada: um enunciado, um código, e o Lean *aceitou*.
 
-Hoje, abrimos o capô:
+*O que o Lean estava verificando quando aceitou aquele código?*
 
-1. *Tipos, termos e funções*: o Lean como linguagem de programação.
-2. Os *números naturais definidos do zero*, como tipo indutivo.
-3. O que é a *igualdade definicional* — e o que só a *indução* alcança.
+Que um *termo* tem o *tipo* pedido. Hoje, antes de construir demonstrações,
+vamos construir objetos:
+
+1. *Termos e tipos*: o que quer dizer `t : A`.
+2. *Funções* `α → β` e *pares* `α × β`: como se constrói um elemento? como
+   se usa?
+3. *Sejam `α` e `β` tipos quaisquer*: tipos como argumentos.
 
 :::notes
-1:00. Recap de uma frase, sem reapresentar o curso.
+1:00. Recap de uma frase. Os naturais "do zero" ficam para a próxima aula.
 :::
 
 # O ambiente
 
 - Uma *pasta* com os arquivos do curso, aberta no *VS Code* com a extensão
   *Lean 4*.
-- A *Infoview*, à direita: responde ao cursor, mostra tipos, valores e
-  estados de prova.
+- A *Infoview*, à direita: responde ao cursor, mostra tipos, valores e o que
+  falta construir.
 - Tudo o que eu fizer aqui funciona igual no navegador, em
   [live.lean-lang.org](https://live.lean-lang.org) — sem instalar nada.
 
 :::notes
-2:00. Mostrar, não explicar: abrir o VS Code, apontar a Infoview, voltar.
-O passo a passo de instalação está no repositório do curso.
+2:00. Mostrar, não explicar. Instalação: no repositório.
 :::
 
-# Tipos, termos e funções
+# Termos e tipos
 
 %%%
-backgroundGradient := "linear-gradient(135deg, #0891b2 5%, #0073A3 55%, #005a80 100%)"
+vertical := some true
 %%%
 
-Agora no *VS Code* — `Demos/Aula2/Basico.lean`.
+Agora no *VS Code* — `Demos/Aula2/Tipos.lean`:
+
+1. `def`, `#check`, `#eval`: todo termo tem um tipo, e o tipo é verificado.
+2. O mesmo numeral em `Nat`, `Int`, `Rat`, `Float`.
+3. Funções, o tipo `→`: aplicação, um argumento por vez.
+4. Pares, o tipo `×`: construir e usar.
+5. Tipos também são objetos; os universos.
 
 :::notes
-4:00. Percorrer o arquivo célula a célula, com a Infoview aberta. Os três
-slides seguintes registram no deck o que foi mostrado ao vivo.
+4:00. Abrir `Tipos.lean`. Os sub-slides abaixo (↓) resumem o arquivo, com
+os exemplos principais, para quem não abrir o VS Code: o Lean confere cada
+bloco e mostra a resposta sob cada comando. A seta → PULA os sub-slides.
 :::
 
-# Todo termo tem um tipo
+## Toda expressão tem um tipo
+
+```lean -stretch
+def m : Nat := 1          -- m é um número natural
+def n : Nat := 0
+
+#check m * (n + 0)
+#eval m + 2
+```
+
+- `def` dá nome a um objeto: *nome*, *tipo*, *valor*.
+- `#check` pergunta o tipo: `t : A` se lê "o termo `t` tem tipo `A`".
+- `#eval` calcula. Um termo não é o seu valor: `m + 2` e `3` são dois
+  termos com o mesmo valor.
+
+:::notes
+Texto entre `/-` e `-/`, ou depois de `--`, é comentário. Comandos com `#`
+são perguntas. `Aula2.m`: uma frase sobre `namespace`.
+:::
+
+## O tipo é verificado
+
+```lean +error -stretch
+example : Nat := "Not a number"
+```
+
+O Lean recusa, com a mensagem *Type mismatch*: `"Not a number"` tem tipo
+`String`, mas o tipo esperado é `Nat`.
+
+`example` confere que um termo tem o tipo indicado, sem dar nome a ele nem
+guardar nada.
+
+:::notes
+Erro proposital. Em `Tipos.lean` é `def x : Nat := "Not a number"`; no deck
+é um `example`, porque um `def` com erro quebraria a geração dos slides.
+:::
+
+## O tipo muda a conta
 
 ```lean -stretch
 #check 42
-#check "IMPA"
-#check [1, 2, 3]
-#check (1, "um")
+#check (42 : Int)
+#eval (7 : Nat) / 2             -- divisão de naturais
+#eval (2 : Nat) - 5             -- não existe natural negativo
+#eval (2 : Int) - 5
 ```
 
-`#check` pergunta o tipo; `#eval` calcula o valor. A saída ao lado de cada
-comando foi calculada pelo Lean quando estes slides foram gerados.
+Sem anotação, um numeral é um natural. O mesmo numeral também é um termo de
+`Int`, `Rat` ou `Float`.
+
+## Funções: o tipo `→`
+
+```lean -stretch
+#check Nat → Nat → Nat
+#check (Nat.add)
+#check Nat.add 3
+#eval  Nat.add 5 2
+```
+
+- Tipos se constroem a partir de tipos: `α → β` é o tipo das funções de `α`
+  em `β`.
+- Aplicar é escrever o argumento ao lado, sem parênteses, um por vez:
+  `Nat.add 3` é a função "somar 3".
+- A seta associa à *direita*; a aplicação, à *esquerda*.
 
 :::notes
-5:00. A Infoview mostra o mesmo que o slide. Tipos são verificados antes de
-rodar: um erro de tipo é apontado no editor, não em execução.
+Digitar `\to`, `\a`, `\b`, `\g`. `Nat` é o tipo e também o namespace.
+`#check` de um nome repete a assinatura; entre parênteses, mostra o tipo
+com setas.
+:::
+
+## Pares: o tipo `×`
+
+```lean -stretch
+#check Nat × Nat
+#check Prod Nat Nat             -- o mesmo tipo, sem a notação
+#check (5, 9)                   -- construir: `(a, b)`
+#eval  (5, 9).2                 -- usar: as projeções `.1` e `.2`
+```
+
+Outro tipo construído a partir de tipos: `α × β` é o tipo dos pares.
+
+:::notes
+Digitar `\times`.
+:::
+
+## Tipos também são objetos
+
+```lean -stretch
+#check Nat
+def F : Type → Type := List
+#check F Nat
+#check Type
+#check Type → Type
+```
+
+- Tipos têm tipo. Quem constrói tipos também: `List` recebe um tipo e
+  devolve um tipo; `Prod` recebe dois.
+- Cada `Type n` é um *universo*. Não há um "tipo de todos os tipos", como
+  não há um conjunto de todos os conjuntos.
+
+:::notes
+Sem polimorfismo de universos: não fazer `#check List`.
 :::
 
 # Funções
 
-```lean -stretch
-def dobro (n : Nat) : Nat := 2 * n
-
-#eval dobro 21
-
-def soma3 (a b c : Nat) : Nat := a + b + c
-
-#check soma3
-```
-
-- Aplicação é justaposição: `dobro 21`, sem parênteses.
-- `soma3 : Nat → Nat → Nat → Nat` — uma seta por vez (*currying*).
-- `fun n => n * n`: funções são valores como quaisquer outros (ao vivo:
-  `(List.range 10).map (fun n => n * n)`).
-
-:::notes
-8:00. Para o matemático: currying é a equivalência natural entre
-A × B → C e A → (B → C). Não demorar.
-:::
-
-# Definições por casos e recursão
-
-```lean -stretch
-def fib : Nat → Nat
-  | 0     => 0
-  | 1     => 1
-  | n + 2 => fib n + fib (n + 1)
-
-#eval (List.range 10).map fib
-```
-
-Uma definição por recorrência, como no papel — e ela *roda*.
-
-Os tipos também são termos, e também têm tipo: `#check Nat` responde
-`Nat : Type`.
-
-:::notes
-12:00. Plantar a semente da aula 3, com a frase: tudo aqui é termo com tipo;
-é essa uniformidade que vai permitir que PROVAS também sejam termos. Não
-subir aos universos.
-:::
-
-# Os naturais, do zero
-
 %%%
-backgroundGradient := "linear-gradient(135deg, #0891b2 5%, #0073A3 55%, #005a80 100%)"
+vertical := some true
 %%%
 
+Agora no *VS Code* — `Demos/Aula2/Funcoes.lean`:
+
+1. Construir uma função: `fun x ↦ …`. Dar nome: `def`.
+2. Uma sequência como uma função.
+3. Funções são objetos; operadores são notação.
+4. `if` e `let`: um passo da bisseção.
+5. Executar não é reduzir.
+
 :::notes
-16:00. Bloco em slides/quadro antes de voltar ao VS Code.
+23:00. Abrir `Funcoes.lean`. Sub-slides abaixo (↓): resumo do arquivo.
 :::
 
-# Peano, numa definição
+## Construir uma função: `fun x ↦ …`
 
-Os axiomas de Peano, como todo matemático os conhece:
-
-1. zero é um número natural;
-2. o sucessor de um natural é um natural;
-3. *nada mais* é um número natural;
-4. *indução*: o que vale para zero e passa de cada `n` ao sucessor, vale
-   para todos.
-
-Em Lean, os itens 1–3 são UMA definição:
+No papel: x ↦ x + 5. A função existe sem nome.
 
 ```lean -stretch
-/- !hide -/
-namespace Aula2
-@[expose] public section
-/- !end hide -/
-inductive N where
-  | zero : N
-  | succ : N → N
-/- !hide -/
-end
-end Aula2
-/- !end hide -/
+#check fun (x : Nat) ↦ x + 5
+#eval (fun x : Nat ↦ x + 5) 10
+#check fun (x y : Nat) ↦ x + y
+#check fun (p : Nat × Nat) ↦ p.1 + p.2
 ```
 
-E o item 4 — a indução — vem *de graça*, gerado pelo próprio tipo.
+- `fun` e `λ`, `↦` e `=>`: sinônimos. O nome da variável não importa, como
+  em ∫ f(x) dx.
+- A função de dois argumentos é outra coisa que a função de *um* argumento
+  que é um par.
 
-:::notes
-17:00. O `Nat` do Lean, o mesmo dos `#eval` de agora há pouco, é definido
-exatamente assim na biblioteca: não é um tipo primitivo da máquina.
-(`#check @N.rec` mostra o princípio gerado; só mencionar.)
-:::
-
-# A soma, ao vivo
-
-Agora no *VS Code* — `Demos/Aula2/NaturaisLive.lean`:
-
-1. O tipo `N`, escrito do zero.
-2. A *soma*, definida por duas equações.
-3. Uma igualdade que sai *por computação* — e uma que *não* sai.
-4. *Indução*.
-
-:::notes
-22:00. Slide-âncora da transição para o VS Code. Os quatro slides seguintes
-registram o que foi escrito ao vivo.
-:::
-
-# A soma, por duas equações
+## Dar nome a uma função
 
 ```lean -stretch
-/- !hide -/
-namespace Aula2
-open N
-@[expose] public section
-/- !end hide -/
-def add : N → N → N
-  | zero,   m => m
-  | succ n, m => succ (add n m)
+def quad : Nat → Nat := fun x ↦ x * x + 1
+def quad' (x : Nat) : Nat := x * x + 1     -- a mesma função
+def soma (x y : Nat) : Nat := x + y
 
-#eval add (succ zero) (succ (succ zero))
+#check soma 3                   -- como `Nat.add 3`
+#eval  soma (quad 3) (7 + 9)
 ```
 
-Recursão no *primeiro* argumento:
+`def` com função: nome, tipo, valor, e o valor é um `fun`. A forma curta põe
+o argumento à esquerda dos dois-pontos.
 
-- `add zero m = m`
-- `add (succ n) m = succ (add n m)`
+## Uma sequência como uma função
 
-É a definição por recorrência de sempre — e ela computa.
-
-:::notes
-24:00. Guardar no quadro as duas equações: os dois slides seguintes vivem
-delas.
-:::
-
-# Uma igualdade de graça…
+No papel: a sequência aₙ = 1/(n + 1), de racionais.
 
 ```lean -stretch
-theorem zero_add (n : N) : add zero n = n := rfl
-/- !hide -/
-end
-end Aula2
-/- !end hide -/
+def a (n : Nat) : Rat := 1 / (n + 1)
+
+#check a
+#eval  List.map a (List.range 5)   -- os cinco primeiros termos
 ```
 
-`add zero n = n` é a *primeira equação* da definição: o lado esquerdo
-*reduz* ao direito, por computação.
-
-É a *igualdade definicional* — e `rfl` a confere.
-
-:::notes
-28:00. `rfl` = "os dois lados são o mesmo termo, depois de calcular".
-O kernel faz a conta.
-:::
-
-# …e uma que não sai
-
-```lean +error -stretch
-/- !hide -/
-namespace Aula2
-open N
-@[expose] public section
-/- !end hide -/
-example (n : N) : add n zero = n := rfl
-/- !hide -/
-end
-end Aula2
-/- !end hide -/
-```
-
-`rfl` *falha*: a definição recursa no *primeiro* argumento, e aqui ele é um
-`n` arbitrário — nenhuma equação se aplica.
-
-No papel, `0 + n` e `n + 0` parecem iguais "do mesmo jeito". Para a máquina,
-uma vale *por computação*; a outra precisa de *prova*.
-
-:::notes
-30:00. O momento importante da aula; dar tempo ao erro na tela. A distinção
-igualdade definicional × igualdade provável volta no curso inteiro.
-:::
-
-# Indução
+## Funções são objetos; operadores são notação
 
 ```lean -stretch
-/- !hide -/
-namespace Aula2
-open N
-@[expose] public section
-/- !end hide -/
-theorem add_zero (n : N) : add n zero = n := by
-  induction n with
-  | zero => rfl
-  | succ n ih => rw [add, ih]
-/- !hide -/
+def duasVezes (f : Nat → Nat) (x : Nat) : Nat := f (f x)
+
+#eval duasVezes quad 1          -- quad (quad 1) = quad 2
+#eval (quad ∘ soma 1) 2         -- quad (soma 1 2) = quad 3
+
+section
+local infixl:65 " ⊞ " => soma
+#eval 1 ⊞ 2 ⊞ 3
 end
-end Aula2
-/- !end hide -/
 ```
 
-- Caso base: `add zero zero = zero` — sai por computação.
-- Passo: a meta é `add (succ n) zero = succ n`; o lado esquerdo reduz a
-  `succ (add n zero)`, e a *hipótese de indução* `ih` fecha.
-
-*Definição indutiva e prova por indução são as duas faces da mesma moeda*: a
-indução é o princípio que o próprio tipo `N` gerou.
+Funções entram em outras funções e saem delas. Um operador é notação para
+uma função: `∘` abrevia `Function.comp`, e podemos criar a nossa.
 
 :::notes
-34:00. Fazer no VS Code com calma, mostrando o estado da prova em cada
-ramo. Este slide é o registro.
+Digitar `\comp`. Não fazer `#check Function.comp`: mostra universos.
 :::
 
-# A prova é um programa
+## Bisseção: a ideia, passo a passo
 
-```lean -stretch
-/- !hide -/
-namespace Aula2
-open N
-@[expose] public section
-/- !end hide -/
-theorem add_zero' (n : N) : add n zero = n :=
-  match n with
-  | zero   => rfl
-  | succ n => congrArg succ (add_zero' n)
-/- !hide -/
-end
-end Aula2
-/- !end hide -/
-```
+Achar √2 é achar o x com x² − 2 = 0. Chame g(x) = x² − 2.
 
-A mesma prova, escrita como *função recursiva*: para cada `n`, ela constrói
-uma evidência de `add n zero = n`.
-
-*Uma prova por indução É um programa recursivo.*
+1. *A raiz está entre 1 e 2.* g(1) = −1 e g(2) = 2: a função passa de
+   negativa a positiva, logo em algum ponto vale 0.
+2. *O intervalo é um par.* `(1, 2)` guarda as duas pontas.
+3. *Um passo: olhar o meio.* g(3/2) = 1/4 é positivo, então a raiz está em
+   (1, 3/2). O intervalo ficou com metade do tamanho.
+4. *Outro passo.* g(5/4) é negativo, então a raiz está em (5/4, 3/2).
+5. *Dez passos.* O intervalo tem largura 1/1024:
+   1,41406 < √2 < 1,41504.
 
 :::notes
-40:00. Se o relógio apertar, cortar este slide: a frase final reaparece na
-aula 3, que começa exatamente daqui.
+Nunca se obtém √2 exatamente: são dois racionais cada vez mais próximos,
+com a raiz no meio.
+:::
+
+## `if` e `let`: um passo da bisseção
+
+```lean -stretch
+def passo (f : Rat → Rat) (p : Rat × Rat) : Rat × Rat :=
+  let c := (p.1 + p.2) / 2
+  if f c ≤ 0 then (c, p.2) else (p.1, c)
+
+def g (x : Rat) : Rat := x * x - 2      -- g 1 < 0 < g 2: a raiz é √2
+
+#eval passo g (1, 2)
+#eval Nat.repeat (passo g) 10 (1, 2)
+```
+
+- Olhar o meio do intervalo e ficar com a metade em que está a raiz.
+- `if … then … else` é um termo, não um comando; `let` dá nome a um valor
+  intermediário.
+
+:::notes
+`Nat.repeat h n x` aplica `h` a `x`, `n` vezes. O intervalo é um par.
+:::
+
+## Executar não é reduzir
+
+```lean -stretch
+#eval   quad 3
+#reduce fun (x : Nat) ↦ (fun y : Nat ↦ y) x
+```
+
+- `#eval` roda um programa e precisa imprimir o resultado.
+- `#reduce` reescreve o termo pelas regras da teoria: trabalha *dentro* de
+  uma função, com letras. É o cálculo do matemático.
+- Dois termos que se reduzem ao mesmo termo são *iguais por definição*,
+  como `m + 2` e `3`.
+
+:::notes
+39:00. Não fazer `#reduce quad`.
+:::
+
+# Sejam `α`, `β`, `γ` tipos
+
+%%%
+vertical := some true
+%%%
+
+Agora no *VS Code* — `Demos/Aula2/Variaveis.lean`:
+
+1. Tipos como argumentos; `variable`.
+2. Dado o tipo, construir o termo: a receita.
+3. O tipo do resultado pode depender do argumento.
+4. Argumentos implícitos.
+
+:::notes
+42:00. Abrir `Variaveis.lean`. Sub-slides abaixo (↓): resumo do arquivo.
+:::
+
+## Tipos como argumentos
+
+```lean -stretch
+def compoe (α β γ : Type) (g : β → γ) (f : α → β) (x : α) : γ :=
+  g (f x)
+
+#eval compoe Nat Nat Nat Nat.succ Nat.succ 1
+#check (compoe)
+```
+
+- A composição vale para quaisquer tipos: eles entram como argumentos.
+- Os tipos dos argumentos seguintes *dependem* dos primeiros: o de `g`
+  depende de `β` e de `γ`.
+
+:::notes
+`variable (α β γ : Type)` dentro de `section`: o "sejam" do papel.
+:::
+
+## Dado o tipo, construir o termo
+
+Antes dos dois-pontos está o que *temos*; depois, o que *queremos*.
+
+1. O tipo pedido é `σ → τ`: escreva `fun x ↦ _`. Agora temos `x : σ` e falta
+   um termo de tipo `τ`.
+2. Senão, procure entre o que temos algo cujo resultado é o tipo pedido e
+   aplique: `f _ … _`, um `_` para cada argumento.
+
+Um `_` no lugar de um termo pede que o Lean o preencha; quando ele não
+consegue, o erro diz o tipo que falta e o que temos à mão.
+
+:::notes
+Trocar o lado direito por `_` e ler a Infoview. `example`: confere o tipo
+de um termo, sem dar nome nem guardar.
+:::
+
+## Construir: três exemplos
+
+```lean -show
+section
+variable (α β γ : Type)
+```
+
+```lean -stretch
+example : α → α :=                           -- a identidade
+  fun x ↦ x
+
+example : α × β → β × α :=                   -- trocar as componentes
+  fun p ↦ (p.2, p.1)
+
+example : (α × β → γ) → (α → β → γ) :=       -- currying
+  fun f x y ↦ f (x, y)
+```
+
+```lean -show
+end
+```
+
+- Em `α → α`, sem saber nada sobre `α`, só resta devolver o argumento: *o
+  tipo restringe o termo.*
+- Nem todo tipo tem um elemento: não há como construir `α → β`.
+
+:::notes
+`sorry`: promessa, não construção. `Function.curry` e `Function.uncurry`
+já existem.
+:::
+
+## Um tipo que depende de um número
+
+```lean -stretch
+#check fun (n : Nat) ↦ Vector Nat n
+
+def zeros (n : Nat) : Vector Nat n := Vector.replicate n 0
+
+#check zeros
+#eval  zeros 3
+```
+
+`Vector α n` é o tipo das listas com exatamente `n` entradas: no papel, αⁿ.
+O tipo do resultado de `zeros` depende do argumento; `α → β` é o caso em que
+não depende.
+
+:::notes
+55:00. `Fin n` e `ultimo` ficam só no arquivo.
+:::
+
+## Argumentos implícitos
+
+```lean -stretch
+#eval compoe _ _ _ Nat.succ Nat.succ 1
+
+def ident {α : Type} (x : α) : α := x
+
+#check ident "World"
+#check @ident
+```
+
+- `_`: o Lean preenche o que consegue deduzir dos outros argumentos.
+- Com chaves, o argumento fica implícito de vez; `@` mostra (e permite dar)
+  os argumentos implícitos.
+
+# Construir e usar
+
+:::table +colHeaders +rowSeps
+*
+  * Tipo
+  * Construir
+  * Usar
+*
+  * `α → β`
+  * `fun x ↦ …`
+  * `f a`
+*
+  * `α × β`
+  * `(a, b)`
+  * `p.1`, `p.2`
+:::
+
+Tipos também são *argumentos*: `(α : Type) → α → α`. E o tipo do resultado
+pode *depender* do argumento: `(n : Nat) → Vector Nat n`.
+
+:::notes
+63:00. Síntese.
+:::
+
+# Quatro formas de dependência
+
+:::table +colHeaders +rowSeps
+*
+  * O que depende de quê
+  * Exemplo da aula
+*
+  * termo depende de termo
+  * `fun x ↦ x + 5`
+*
+  * tipo depende de tipo
+  * `List`, `F : Type → Type`
+*
+  * termo depende de tipo
+  * `compoe`, `ident`
+*
+  * tipo depende de termo
+  * `fun n ↦ Vector Nat n : Nat → Type`
+:::
+
+O último caso é o que dá nome à teoria: *tipos dependentes*.
+
+:::notes
+64:00.
 :::
 
 # O que levamos da aula
 
-1. *Todo termo tem um tipo* — e tipos são termos também.
-2. *Definições indutivas geram indução*: Peano virou uma definição.
-3. *Igualdade definicional ≠ igualdade provável*: `rfl` confere computação;
-   o resto pede prova.
+1. *Todo termo tem um tipo* — e o Lean verifica.
+2. Cada modo de formar tipos traz um modo de *construir* e um modo de *usar*
+   seus elementos.
+3. *Executar* (`#eval`) não é *reduzir* (`#reduce`): o Lean calcula com
+   termos, mesmo com variáveis.
+4. *Tipos são objetos*: têm tipo, entram como argumentos, explícitos ou
+   implícitos, e podem depender de termos.
 
 :::notes
-44:00.
+65:00.
 :::
 
 # Até a próxima aula
@@ -354,15 +516,19 @@ aula 3, que começa exatamente daqui.
 backgroundGradient := "linear-gradient(135deg, #0891b2 5%, #0073A3 55%, #005a80 100%)"
 %%%
 
-Hoje escrevi `theorem` várias vezes sem explicar o que é um teorema para o
-Lean.
+```lean -stretch
+def guarda (α β : Type) : α → β → α :=
+  fun x _ ↦ x
 
-Na aula 3: *proposições são tipos* — e provas são exatamente os *termos*
-desses tipos.
+theorem guardaProva (P Q : Prop) : P → Q → P :=
+  fun p _ ↦ p
+```
+
+*Por que o mesmo termo serve de função e de demonstração?*
 
 *Alexandre Rademaker* — FGV/EMAp
 
 :::notes
-48:00. Gancho dito com calma; é a aula de Curry–Howard. Lembrar o playground
-e o repositório.
+66:00. Mostrar lado a lado, sem explicar. Lembrar o playground e o
+repositório.
 :::

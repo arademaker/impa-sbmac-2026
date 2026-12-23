@@ -45,17 +45,28 @@ make serve DECK=aula1  # serve o deck em http://localhost:8000
 
 (reveal.js precisa ser servido por HTTP; abrir o `index.html` direto do sistema de arquivos não funciona.)
 
+Todo bloco de código dos slides é elaborado pelo Lean na geração: se o deck
+compila, os exemplos conferem. As versões do Lean, da Mathlib, da CSLib e do
+Verso estão fixadas em `lean-toolchain`, `lakefile.toml` e
+`lake-manifest.json`; não rode `lake update`.
+
 ## Usar os demos
 
 Os arquivos das demonstrações ao vivo estão em `Demos/AulaN/`. Abra a pasta
 do repositório no VS Code (com a extensão Lean 4) e abra um arquivo:
 
 - `Demos/Aula1/ParPar.lean` — a prova de que a soma de pares é par, três
-  vezes, comentada (o gabarito da aula).
-- `Demos/Aula1/ParParLive.lean` — o esqueleto usado ao vivo, incompleto de
-  propósito: é para escrever junto.
+  vezes, comentada.
 - `Demos/Aula1/PopCount.lean` — especificação × implementação de
   *popcount*, com `bv_decide` conferindo todas as 2³² entradas.
+- `Demos/Aula2/Tipos.lean`, `Funcoes.lean`, `Variaveis.lean` — a aula 2, na
+  ordem: termos e tipos; funções; tipos como argumentos. Só Lean puro,
+  carregam na hora.
+- `Demos/Exemplos/` — exemplos em preparação para as próximas aulas.
+
+Cada arquivo traz as soluções, compilando. Para acompanhar a aula, troque o
+lado direito de uma definição por `_` (ou a prova por `sorry`), leia a
+Infoview e reescreva.
 
 Na primeira abertura o Lean carrega a Mathlib, o que demora alguns minutos;
 rode `lake exe cache get` antes. Para conferir que todos os demos compilam:

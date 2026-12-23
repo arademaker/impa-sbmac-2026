@@ -1,7 +1,7 @@
-/- Aula 2, vibe coding 2: os números naturais como tipo indutivo.
+/- Aula 3: os números naturais como tipo indutivo.
 ARQUIVO PARA ESCREVER AO VIVO. O gabarito está em `Naturais.lean`. -/
 
-namespace Aula2
+namespace Aula3
 
 -- 1. Os naturais do zero: um tipo indutivo com `zero` e `succ`.
 --    `#check @N.rec`: a indução veio de graça (só de passagem).
@@ -12,4 +12,4 @@ namespace Aula2
 
 -- 4. Indução: `induction n with | zero => … | succ n ih => …`
 
-end Aula2
+end Aula3
